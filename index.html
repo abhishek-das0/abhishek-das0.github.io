@@ -3,140 +3,159 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kids Learning & Play Hub</title>
+  <title>Play & Learn Hub</title>
   <style>
     * { box-sizing: border-box; }
     body {
       margin: 0;
       min-height: 100vh;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 50%, #fefce8 100%);
+      background: linear-gradient(180deg, #f3faf7 0%, #eef4ff 100%);
       color: #0f172a;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 28px 20px;
+      padding: 40px 20px 64px;
     }
 
-    header {
+    .header {
       text-align: center;
-      margin-bottom: 32px;
+      margin-bottom: 36px;
     }
-    header h1 {
-      margin: 0 0 8px;
+    .header h1 {
+      margin: 0 0 6px;
       font-size: 2rem;
-      color: #1e293b;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.02em;
     }
-    header p {
+    .header p {
       margin: 0;
-      font-size: 1.05rem;
+      font-size: 1rem;
       color: #475569;
-      font-weight: 600;
     }
 
-    .hub-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 24px;
-      max-width: 920px;
+    .grid {
       width: 100%;
+      max-width: 1120px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 24px;
     }
 
-    .app-card {
+    .card {
       background: #ffffff;
-      border-radius: 26px;
-      padding: 28px 24px;
+      border-radius: 24px;
+      padding: 32px 24px 28px;
+      text-align: center;
       text-decoration: none;
       color: inherit;
-      box-shadow: 0 14px 28px -8px rgba(15, 23, 42, 0.12);
-      border: 3px solid transparent;
+      box-shadow: 0 14px 30px -10px rgba(15, 23, 42, 0.08);
+      border: 2px solid transparent;
       display: flex;
       flex-direction: column;
       align-items: center;
-      text-align: center;
-      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+      justify-content: space-between;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
     }
-    .app-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 20px 35px -10px rgba(15, 23, 42, 0.18);
-    }
-    .app-card:active {
-      transform: scale(0.98);
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 22px 38px -12px rgba(15, 23, 42, 0.14);
     }
 
-    .card-reading:hover { border-color: #f59e0b; }
-    .card-dino:hover { border-color: #16a34a; }
-    .card-hero:hover { border-color: #2563eb; }
-
-    .icon-circle {
-      width: 96px;
-      height: 96px;
-      border-radius: 24px;
+    .icon-box {
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 52px;
+      font-size: 2.3rem;
       margin-bottom: 18px;
     }
+    .card.story .icon-box { background: #fef3c7; }
+    .card.dino .icon-box { background: #dcfce7; }
+    .card.hero .icon-box { background: #dbeafe; }
+    .card.math .icon-box { background: #ede9fe; }
 
-    .app-title {
-      font-size: 1.4rem;
-      font-weight: 900;
+    .card.story:hover { border-color: #f59e0b; }
+    .card.dino:hover { border-color: #16a34a; }
+    .card.hero:hover { border-color: #2563eb; }
+    .card.math:hover { border-color: #7c3aed; }
+
+    .card h2 {
       margin: 0 0 8px;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #0f172a;
     }
-    .app-desc {
-      font-size: 0.96rem;
-      color: #475569;
-      margin: 0 0 18px;
-      line-height: 1.4;
+    .card p {
+      margin: 0 0 22px;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      color: #64748b;
+      max-width: 240px;
     }
 
-    .launch-pill {
-      margin-top: auto;
-      padding: 10px 20px;
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 18px;
       border-radius: 999px;
-      font-weight: 800;
-      font-size: 0.95rem;
       color: #ffffff;
+      font-weight: 700;
+      font-size: 0.92rem;
     }
+    .card.story .pill-btn { background: #ea580c; }
+    .card.dino .pill-btn { background: #16a34a; }
+    .card.hero .pill-btn { background: #2563eb; }
+    .card.math .pill-btn { background: #7c3aed; }
   </style>
 </head>
 <body>
-
-  <header>
-    <h1>🌟 Play & Learn Hub</h1>
+  <div class="header">
+    <h1>✨ Play & Learn Hub</h1>
     <p>Tap an app to start!</p>
-  </header>
-
-  <div class="hub-grid">
-    <a class="app-card card-reading" href="https://abhishek-das0.github.io/reading-club/">
-      <div class="icon-circle" style="background:#fef3c7;">📚</div>
-      <h2 class="app-title">Story Quest</h2>
-      <p class="app-desc">110+ fun stories, quizzes, stars & reading streaks</p>
-      <span class="launch-pill" style="background:#d97706;">Open Stories →</span>
-    </a>
-
-    <a class="app-card card-dino" href="https://abhishek-das0.github.io/dino-talk/">
-      <div class="icon-circle" style="background:#dcfce7;">🦖</div>
-      <h2 class="app-title">Dino Tap & Talk</h2>
-      <p class="app-desc">Zoom into 50+ dinosaurs, guess the name & play</p>
-      <span class="launch-pill" style="background:#16a34a;">Open Dinos →</span>
-    </a>
-
-    <a class="app-card card-hero" href="https://abhishek-das0.github.io/superhero-talk/">
-      <div class="icon-circle" style="background:#dbeafe;">🦸</div>
-      <h2 class="app-title">Superhero Tap & Talk</h2>
-      <p class="app-desc">Guess 70+ Marvel & DC heroes and hear their names</p>
-      <span class="launch-pill" style="background:#2563eb;">Open Heroes →</span>
-    </a>
-
-    <a class="card" href="https://abhishek-das0.github.io/math-quest/">
-  <div class="emoji">🧮</div>
-  <h2>Math Quest</h2>
-  <p>Basic counting & numbers for younger kids, plus Grade 2+ puzzles & big math.</p>
-</a>
   </div>
 
+  <div class="grid">
+    <a class="card story" href="https://abhishek-das0.github.io/reading-club/">
+      <div>
+        <div class="icon-box">📚</div>
+        <h2>Story Quest</h2>
+        <p>110+ fun stories, quizzes, stars & reading streaks</p>
+      </div>
+      <span class="pill-btn">Open Stories →</span>
+    </a>
+
+    <a class="card dino" href="https://abhishek-das0.github.io/dino-talk/">
+      <div>
+        <div class="icon-box">🦖</div>
+        <h2>Dino Tap & Talk</h2>
+        <p>Zoom into 50+ dinosaurs, guess the name & play</p>
+      </div>
+      <span class="pill-btn">Open Dinos →</span>
+    </a>
+
+    <a class="card hero" href="https://abhishek-das0.github.io/superhero-talk/">
+      <div>
+        <div class="icon-box">🦸</div>
+        <h2>Superhero Tap & Talk</h2>
+        <p>Guess 70+ Marvel & DC heroes and hear their names</p>
+      </div>
+      <span class="pill-btn">Open Heroes →</span>
+    </a>
+
+    <a class="card math" href="https://abhishek-das0.github.io/math-quest/">
+      <div>
+        <div class="icon-box">🧮</div>
+        <h2>Math Quest</h2>
+        <p>Counting & number sense plus Grade 2+ puzzles & big math</p>
+      </div>
+      <span class="pill-btn">Open Math →</span>
+    </a>
+  </div>
 </body>
 </html>
