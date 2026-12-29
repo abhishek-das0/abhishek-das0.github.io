@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Play & Learn Hub</title>
   <style>
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -76,6 +76,7 @@
     .icon-math { background: #ede9fe; }
     .icon-toddler { background: #ffedd5; }
     .icon-facts { background: #e0f2fe; }
+    .icon-calendar { background: #fce7f3; }
 
     .hub-card h2 {
       margin: 0 0 10px;
@@ -107,6 +108,7 @@
     .btn-math { background: #7c3aed; }
     .btn-toddler { background: #f97316; }
     .btn-facts { background: #0284c7; }
+    .btn-calendar { background: #db2777; }
 
     @media (max-width: 600px) {
       body { padding: 32px 16px 56px; }
@@ -162,6 +164,13 @@
       <h2>Fact Quest</h2>
       <p>Planets, human body parts & all 50 US state capitals</p>
       <span class="pill-btn btn-facts">Open Facts →</span>
+    </a>
+
+    <a class="hub-card" href="https://abhishek-das0.github.io/family-calendar/">
+      <div class="icon-box icon-calendar">📅</div>
+      <h2>Family Calendar</h2>
+      <p>Schedule, daily chores, stars & prize store for the kids</p>
+      <span class="pill-btn btn-calendar">Open Calendar →</span>
     </a>
   </main>
 
